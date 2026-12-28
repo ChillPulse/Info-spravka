@@ -610,11 +610,11 @@ void onPowerOn() {
 
 void onStandby() {
   pathPhase = PATH_IDLE;
-  bd::cancelRamp();
   menu = MENU_CLOCK;
   mute = 1;
-  bd::setUserMute(true);
+  bd::setUserMute(true);    // silent first ...
   bd::setHwMute(false);
+  bd::cancelRamp();         // ... then drop a running anti-pop ramp (inaudible)
   settingsSaveNow();        // the 220 V switch can be flipped any second
 
   createClockChars();
