@@ -1,0 +1,36 @@
+# Build log - avr-gcc 7.3.0 (Arduino AVR core 1.8.8), -Os -Wall -Wextra -Werror, no LTO
+# generated 2026-12-28T17:45Z
+
+=== arduino-nano (board_build.mcu = atmega328p, f_cpu = 16000000L)
+
+BOARD arduino-nano
+object files: 10
+FLASH: 23984 bytes (78.1% of 30720)
+SRAM : 669 bytes (32.7% of 2048), free 1379 bytes = 67.3%
+
+=== arduino-uno (board_build.mcu = atmega328p, f_cpu = 16000000L)
+
+BOARD arduino-uno
+object files: 10
+FLASH: 23984 bytes (74.4% of 32256)
+SRAM : 669 bytes (32.7% of 2048), free 1379 bytes = 67.3%
+
+=== host unit test: src/nec_decoder.cpp
+$ g++ -std=c++11 -Wall -Wextra -Werror -I src test/nec_host_test.cpp src/nec_decoder.cpp -o nec_test && ./nec_test
+NEC decoder host test
+  ok: IR_1 -> 0x00FF02FD
+  ok: IR_2 -> 0x00FFC23D
+  ok: IR_3 -> 0x00FF906F
+  ok: IR_4 -> 0x00FFA857
+  ok: IR_5 -> 0x00FF22DD
+  ok: IR_6 -> 0x00FFE01F
+  ok: IR_7 -> 0x00FFA25D
+  ok: IR_8 -> 0x00FFE21D
+  ok: IR_9 -> 0x00FFB04F
+  ok: IR_10 repeat frame -> 0xFFFFFFFF
+  ok: IR_11 -> 0x00FF629D
+  ok: LSB first, bit 31 high -> 0x80000001
+  ok: 200 frames with +/-15 % jitter
+  ok: recovery after a truncated frame -> 0x00FF906F
+  ok: second of two frames -> 0x00FFE01F
+ALL TESTS PASSED
